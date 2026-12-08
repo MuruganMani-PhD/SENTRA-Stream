@@ -1,0 +1,40 @@
+\documentclass[border=0pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,
+  arr/.style={-{Stealth[length=3mm]}, line width=1.2pt, color=black!70},
+  ch/.style={draw=blue!50!black, fill=white, rounded corners=2pt, minimum width=40mm, minimum height=8mm, align=left, font=\sffamily\small},
+  res/.style={draw=orange!60!black, fill=orange!6, rounded corners=3pt, minimum width=40mm, minimum height=11mm, font=\sffamily\footnotesize, align=center}]
+\useasboundingbox (0,0) rectangle (16,9);
+\begin{scope}[on background layer]\fill[white] (0,0) rectangle (16,9);\end{scope}
+\node[font=\sffamily\bfseries\large, anchor=north] at (8,8.8) {SENTRA-Stream: training-free multi-scale features for edge anomaly detection};
+% input
+\node[draw, thick, rounded corners=3pt, minimum width=24mm, minimum height=24mm, align=center, fill=gray!8] (in) at (1.55,4.75) {\textbf{Sensor node}\\[2pt] reading\\ $\mathbf{x}_i(t)\in\mathbb{R}^D$\\[2pt] MCU, KiB of RAM};
+\draw[blue!60!black, line width=0.9pt] plot[smooth] coordinates {(0.55,2.85) (0.8,2.95) (1.05,2.8) (1.3,3.35) (1.55,2.9) (1.8,3.0) (2.05,3.15) (2.3,3.3)};
+% core
+\node[ch] (p) at (5.55,6.6) {\textbf{Point} $f^P$\ \ gated Welford};
+\node[ch, below=1.5mm of p] (c) {\textbf{Collective} $f^C$\ \ ring mean, $W$};
+\node[ch, below=1.5mm of c] (t) {\textbf{Temporal} $f^T$\ \ EWMA step};
+\node[ch, below=1.5mm of t] (ca) {\textbf{Contextual} $f^{CA}$\ \ local OLS, $L$};
+\begin{scope}[on background layer]
+\node[draw=blue!50!black, very thick, rounded corners=5pt, fill=blue!6, fit=(p)(c)(t)(ca), inner sep=3mm] (core) {};
+\end{scope}
+\node[below=1mm of core, align=center, font=\sffamily\footnotesize] (cap) {read $\mathcal{S}(t-1)$ $\rightarrow$ emit $g(z)=\tanh(|z|/3)$ $\rightarrow$ commit in $\mathcal{O}(1)$\\ no training\quad 2.28\,KiB Float32 state};
+\node[draw, thick, rounded corners=3pt, fill=green!6, minimum width=20mm, minimum height=14mm, align=center] (be) at (9.55,4.75) {\textbf{Back-end}\\ RF or IF\\ $[0,1]^{4D}$};
+\draw[arr] (in.east) -- (core.west);
+\draw[arr] (core.east) -- (be.west);
+% results
+\node[res] (r1) at (13.65,7.05) {\textbf{IBRL, 51 motes}\\ RF $F_1$\ \ 0.6483 $\rightarrow$ \textbf{0.7857}};
+\node[res, below=2mm of r1] (r2) {\textbf{Unseen motes}\\ $F_1$\ \ 0.8431 $\rightarrow$ \textbf{0.8762}};
+\node[res, below=2mm of r2] (r3) {\textbf{SWaT, 51 sensors}\\ IF precision\ \ 0.1564 $\rightarrow$ \textbf{0.5131}};
+\node[res, below=2mm of r3] (r4) {\textbf{Spatial channel (5 seeds)}\\ $F_1$\ \ 0.437 $\rightarrow$ \textbf{0.618}};
+\draw[arr] (be.east) -- ++(0.55,0) |- (r1.west);
+\draw[arr] (be.east) -- ++(0.55,0) |- (r2.west);
+\draw[arr] (be.east) -- ++(0.55,0) |- (r3.west);
+\draw[arr] (be.east) -- ++(0.55,0) |- (r4.west);
+% limits
+\node[draw=red!50!black, fill=red!5, rounded corners=3pt, text width=150mm, align=center, font=\sffamily\small] at (8,0.7) {\textbf{Reported limits:} slow battery decay is absorbed by the baseline; a raw rolling window is stronger on short injected anomalies; SWaT precision gain costs recall and delay; feature-level trust weighting hurts.};
+\end{tikzpicture}
+\end{document}

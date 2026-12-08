@@ -1,0 +1,22 @@
+{
+ "ibrl_gate-1.0": 0.00086521578240672,
+ "ibrl_gate0.85": 0.001878718925491173,
+ "swat_gate-1.0": {
+  "max": 1.0,
+  "max_test": 0.9999999999867063,
+  "n_streams": 51,
+  "n_steps": 944919,
+  "median_stream_max": 0.059457951903452017,
+  "n_streams_above_1em3": 44,
+  "p999_step": 0.9999999999671887
+ },
+ "swat_gate0.85": {
+  "max": 1.0,
+  "max_test": 0.9999999999997554,
+  "n_streams": 51,
+  "n_steps": 944919,
+  "median_stream_max": 1.988623029580694e-07,
+  "n_streams_above_1em3": 25,
+  "p999_step": 0.9999999999574153
+ }
+}

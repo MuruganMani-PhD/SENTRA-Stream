@@ -1,0 +1,8 @@
+{
+ "fig10_battery_case": {
+  "fault_frames": 1501,
+  "motes": 13,
+  "case_mote": 46,
+  "case_faults": 1315
+ }
+}

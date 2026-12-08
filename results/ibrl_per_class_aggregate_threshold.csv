@@ -1,0 +1,6 @@
+cls,Recall,support
+Point,0.9927,1771
+Contextual,0.3134,2154
+Collective,0.5408,638
+Spatial,0.8261,23
+Temporal,0.6764,445
